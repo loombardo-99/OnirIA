@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnirIA - Visualize Seus Sonhos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <main id="app-container">
+
+        <!-- PASSO 1: TELA DE BOAS-VINDAS -->
+        <div id="screen-welcome" class="screen active">
+            <h1 class="fade-in">OnirIA</h1>
+            <p class="fade-in-delay-1">Seus sonhos, visualizados.</p>
+            <button id="start-btn" class="btn fade-in-delay-2">Começar</button>
+        </div>
+
+        <!-- PASSO 2: DESCRIÇÃO DO SONHO -->
+        <div id="screen-describe" class="screen">
+            <h2>Conte-me sobre o seu sonho...</h2>
+            <textarea id="dream-description" placeholder="Eu estava em uma floresta com árvores que brilhavam no escuro..."></textarea>
+            <button id="describe-next-btn" class="btn">Avançar</button>
+        </div>
+
+        <!-- PASSO 3: CAPTURA DA SENSAÇÃO -->
+        <div id="screen-sensation" class="screen">
+            <h2>Qual era a sensação principal?</h2>
+            <div id="feeling-tags" class="card-container">
+                <!-- Tags serão inseridas pelo JS -->
+            </div>
+
+            <h2>Qual era a paleta de cores?</h2>
+            <div id="palette-tags" class="card-container">
+                <!-- Paletas serão inseridas pelo JS -->
+            </div>
+
+            <h2>Qual era o estilo visual?</h2>
+            <div id="style-tags" class="card-container">
+                <!-- Estilos serão inseridos pelo JS -->
+            </div>
+            <button id="visualize-btn" class="btn btn-primary">Visualizar</button>
+        </div>
+
+        <!-- PASSO 4: GERAÇÃO (LOADING) -->
+        <div id="screen-loading" class="screen">
+            <div class="loader"></div>
+            <p>Interpretando o subconsciente...</p>
+        </div>
+
+        <!-- PASSO 5: REVELAÇÃO E REFINAMENTO -->
+        <div id="screen-result" class="screen">
+            <img id="dream-image" src="" alt="Visualização do Sonho">
+            <div class="refine-container">
+                <input type="text" id="refine-prompt" placeholder="O que você gostaria de mudar?">
+                <button id="refine-btn" class="btn-icon"><span class="material-icons">auto_awesome</span></button>
+            </div>
+            <button id="result-next-btn" class="btn">Gostei, avançar</button>
+        </div>
+
+        <!-- PASSO 6: AVALIAÇÃO -->
+        <div id="screen-rating" class="screen">
+            <h2>Quão bem esta imagem capturou a essência do seu sonho?</h2>
+            <div class="rating-stars">
+                <span class="material-icons star" data-value="1">star_border</span>
+                <span class="material-icons star" data-value="2">star_border</span>
+                <span class="material-icons star" data-value="3">star_border</span>
+                <span class="material-icons star" data-value="4">star_border</span>
+                <span class="material-icons star" data-value="5">star_border</span>
+            </div>
+            <button id="rating-next-btn" class="btn" disabled>Pedir Interpretação</button>
+        </div>
+
+        <!-- PASSO 7: INTERPRETAÇÃO -->
+        <div id="screen-interpretation" class="screen">
+            <div class="agent-header">
+                <span class="material-icons">psychology</span>
+                <h3>Análise do Agente Oneiros</h3>
+            </div>
+            <div id="interpretation-text" class="card">
+                <p>Analisando os símbolos do seu sonho...</p>
+            </div>
+            <button id="finish-btn" class="btn">Finalizar</button>
+        </div>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
